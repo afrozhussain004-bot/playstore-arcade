@@ -83,7 +83,8 @@ export function SnakeGame() {
     const id = window.setInterval(() => {
       setSnake((prev) => {
         const d = DELTAS[dirRef.current];
-        const head = { x: prev[0].x + d.x, y: prev[0].y + d.y };
+        const h = prev[0]!;
+        const head = { x: h.x + d.x, y: h.y + d.y };
         if (
           head.x < 0 ||
           head.y < 0 ||
@@ -113,7 +114,7 @@ export function SnakeGame() {
   const cells = Array.from({ length: SIZE * SIZE }, (_, i) => {
     const x = i % SIZE;
     const y = Math.floor(i / SIZE);
-    const isHead = snake[0].x === x && snake[0].y === y;
+    const isHead = snake[0]!.x === x && snake[0]!.y === y;
     const isBody = !isHead && snake.some((s) => s.x === x && s.y === y);
     const isFood = food.x === x && food.y === y;
     return { key: i, isHead, isBody, isFood };

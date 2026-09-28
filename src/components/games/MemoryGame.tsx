@@ -33,7 +33,7 @@ export function MemoryGame() {
 
   useEffect(() => {
     if (picked.length !== 2) return;
-    const [a, b] = picked.map((id) => cards.find((c) => c.id === id)!);
+    const [a, b] = picked.map((id) => cards.find((c) => c.id === id)!) as [Card, Card];
     setMoves((m) => m + 1);
     const match = a.symbol === b.symbol;
     const id = window.setTimeout(() => {

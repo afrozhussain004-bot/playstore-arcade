@@ -15,9 +15,9 @@ function addTile(board: Board): Board {
     }),
   );
   if (!spots.length) return board;
-  const [r, c] = spots[Math.floor(Math.random() * spots.length)];
+  const [r, c] = spots[Math.floor(Math.random() * spots.length)]!;
   const next = board.map((row) => [...row]);
-  next[r][c] = Math.random() < 0.9 ? 2 : 4;
+  next[r]![c] = Math.random() < 0.9 ? 2 : 4;
   return next;
 }
 
@@ -26,12 +26,13 @@ function collapse(line: number[]): { line: number[]; gained: number } {
   const out: number[] = [];
   let gained = 0;
   for (let i = 0; i < vals.length; i++) {
-    if (vals[i] === vals[i + 1]) {
-      out.push(vals[i] * 2);
-      gained += vals[i] * 2;
+    const v = vals[i]!;
+    if (v === vals[i + 1]) {
+      out.push(v * 2);
+      gained += v * 2;
       i++;
     } else {
-      out.push(vals[i]);
+      out.push(v);
     }
   }
   while (out.length < 4) out.push(0);
@@ -39,7 +40,7 @@ function collapse(line: number[]): { line: number[]; gained: number } {
 }
 
 function rotate(board: Board): Board {
-  return board[0].map((_, c) => board.map((row) => row[c]).reverse());
+  return board[0]!.map((_, c) => board.map((row) => row[c]!).reverse());
 }
 
 function move(board: Board, dir: "left" | "right" | "up" | "down") {
@@ -57,7 +58,7 @@ function move(board: Board, dir: "left" | "right" | "up" | "down") {
 }
 
 function same(a: Board, b: Board) {
-  return a.every((row, r) => row.every((v, c) => v === b[r][c]));
+  return a.every((row, r) => row.every((v, c) => v === b[r]![c]));
 }
 
 function hasMoves(board: Board) {
