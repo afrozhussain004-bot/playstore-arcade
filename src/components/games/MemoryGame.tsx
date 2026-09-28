@@ -14,11 +14,18 @@ function shuffled(): Card[] {
 }
 
 export function MemoryGame() {
-  const [cards, setCards] = useState<Card[]>(() => shuffled());
+  const [cards, setCards] = useState<Card[]>(() =>
+    [...SYMBOLS, ...SYMBOLS].map((symbol, i) => ({ id: i, symbol, flipped: false, cleared: false })),
+  );
   const [moves, setMoves] = useState(0);
   const [picked, setPicked] = useState<number[]>([]);
   const cleared = cards.filter((c) => c.cleared).length / 2;
   const won = cleared === SYMBOLS.length;
+
+  // Shuffle after hydration so server and client markup match.
+  useEffect(() => {
+    setCards(shuffled());
+  }, []);
 
   const flip = useCallback(
     (id: number) => {

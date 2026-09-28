@@ -83,7 +83,7 @@ const TILE_STYLES: Record<number, string> = {
 };
 
 export function Game2048() {
-  const [board, setBoard] = useState<Board>(() => addTile(addTile(emptyBoard())));
+  const [board, setBoard] = useState<Board>(emptyBoard);
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
   const [over, setOver] = useState(false);
@@ -105,6 +105,11 @@ export function Game2048() {
     },
     [],
   );
+
+  // Seed after hydration: random tiles must not differ between server and client.
+  useEffect(() => {
+    setBoard(addTile(addTile(emptyBoard())));
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
